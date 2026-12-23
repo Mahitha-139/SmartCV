@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCV Resume</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: {{ selected_font | safe }};
+            color: #222;
+            font-size: 13px;
+            line-height: 1.3;
+        }
+
+        /* Apply the user's selected font to every part of the PDF. */
+        body,
+        body * {
+            font-family: inherit !important;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #3157d5;
+            padding-bottom: 9px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            margin: 0 0 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .header h3 {
+            color: #3157d5;
+            font-size: 16px;
+            font-weight: normal;
+            margin: 2px 0;
+        }
+
+        .contact {
+            color: #555;
+            font-size: 11px;
+            margin-top: 6px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+
+        .section h2 {
+            color: #3157d5;
+            font-size: 17px;
+            padding-bottom: 3px;
+            margin: 0 0 5px;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .section-content {
+            font-size: 13px;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        .entry {
+            margin-bottom: 5px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.25;
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+
+        .entry strong {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        ul {
+            margin: 3px 0 0;
+            padding-left: 19px;
+        }
+
+        li {
+            margin-bottom: 2px;
+            break-inside: avoid;
+        }
+
+        /* Stage 9: selectable resume templates */
+        body.template-modern .header {
+            background: #17365d;
+            color: #ffffff;
+            padding: 15px 12px 12px;
+            border-bottom: 4px solid #4f8edc;
+        }
+        body.template-modern .header h1,
+        body.template-modern .header h3,
+        body.template-modern .header .contact {
+            color: #ffffff;
+        }
+        body.template-modern .section h2 {
+            color: #17365d;
+            border-bottom-color: #4f8edc !important;
+        }
+        body.template-creative .header {
+            text-align: left;
+            border-bottom: 0;
+            border-left: 6px solid #7b4ab5;
+            background: #f5f0fa;
+            padding: 12px 16px;
+        }
+        body.template-creative .header h1,
+        body.template-creative .header h3 {
+            color: #59317f;
+        }
+        body.template-creative .contact {
+            color: #51445e;
+        }
+        body.template-creative .section h2 {
+            color: #59317f;
+            border-bottom: 1px solid #cbb7df !important;
+            padding-left: 7px;
+        }
+        body.template-ats {
+            color: #111111;
+            line-height: 1.35;
+        }
+        body.template-ats .header {
+            text-align: left;
+            border-bottom: 1px solid #333333;
+        }
+        body.template-ats .header h1,
+        body.template-ats .header h3,
+        body.template-ats .section h2 {
+            color: #111111;
+        }
+        body.template-ats .section h2 {
+            border-bottom: 1px solid #777777 !important;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+        }
+        body.template-ats a {
+            color: #111111;
+            text-decoration: none;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .section h2 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .entry strong {
+                break-after: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body class="template-{{ selected_template|default('classic') }}">
+
+    <header class="header">
+        <h1>{{ data.personal.name or "Your Name" }}</h1>
+
+        <h3>{{ data.personal.job_title or "Your Professional Title" }}</h3>
+
+        <div class="contact">
+            {{ data.personal.email }}
+            {% if data.personal.phone %} | {{ data.personal.phone }}{% endif %}
+            {% if data.personal.location %} | {{ data.personal.location }}{% endif %}
+            {% if data.personal.linkedin %} | <a href="{{ data.personal.linkedin }}" target="_blank">LinkedIn</a>{%
+            endif %}
+            {% if data.personal.github %} | <a href="{{ data.personal.github }}" target="_blank">GitHub</a>{% endif %}
+            {% if data.personal.portfolio %} | <a href="{{ data.personal.portfolio }}" target="_blank">Portfolio</a>{%
+            endif %}
+        </div>
+
+    </header>
+
+    {% for section in section_order %}
+
+    {% if section == "summary" and data.summary %}
+
+    <section class="section" style="font-family: {{ styles.summary.fontFamily }};
+                       text-align: {{ styles.summary.alignment }};
+                       font-weight: {{ 'bold' if styles.summary.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.summary.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.summary.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.summary.separator == 'none' else '1px ' ~ styles.summary.separator ~ ' #cccccc' }};">
+            Professional Summary
+        </h2>
+
+        <div class="section-content" style="font-size: {{ styles.summary.bodySize }}px;">
+            {{ data.summary }}
+        </div>
+    </section>
+
+    {% elif section == "education" %}
+
+    <section class="section" style="font-family: {{ styles.education.fontFamily }};
+                       text-align: {{ styles.education.alignment }};
+                       font-weight: {{ 'bold' if styles.education.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.education.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.education.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.education.separator == 'none' else '1px ' ~ styles.education.separator ~ ' #cccccc' }};">
+            Education
+        </h2>
+
+        {% for item in data.education %}
+        {% if item.degree or item.institution or item.year %}
+        <div class="entry" style="font-size: {{ styles.education.bodySize }}px;">
+            <strong>{{ item.degree }}</strong>
+            {{ item.institution }} {{ item.year }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "skills" %}
+
+    <section class="section" style="font-family: {{ styles.skills.fontFamily }};
+                       text-align: {{ styles.skills.alignment }};
+                       font-weight: {{ 'bold' if styles.skills.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.skills.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.skills.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.skills.separator == 'none' else '1px ' ~ styles.skills.separator ~ ' #cccccc' }};">
+            Skills
+        </h2>
+
+        <ul style="font-size: {{ styles.skills.bodySize }}px;">
+            {% for item in data.skills %}
+            {% if item.skill %}
+            <li>{{ item.skill }}</li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% elif section == "projects" %}
+
+    <section class="section" style="font-family: {{ styles.projects.fontFamily }};
+                       text-align: {{ styles.projects.alignment }};
+                       font-weight: {{ 'bold' if styles.projects.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.projects.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.projects.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.projects.separator == 'none' else '1px ' ~ styles.projects.separator ~ ' #cccccc' }};">
+            Projects
+        </h2>
+
+        {% for item in data.projects %}
+        {% if item.title or item.description %}
+        <div class="entry" style="font-size: {{ styles.projects.bodySize }}px;">
+            <strong>{{ item.title }}</strong>
+            {{ item.description }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "experience" %}
+
+    <section class="section" style="font-family: {{ styles.experience.fontFamily }};
+                       text-align: {{ styles.experience.alignment }};
+                       font-weight: {{ 'bold' if styles.experience.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.experience.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.experience.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.experience.separator == 'none' else '1px ' ~ styles.experience.separator ~ ' #cccccc' }};">
+            Work Experience
+        </h2>
+
+        {% for item in data.experience %}
+        {% if item.role or item.company or item.duration or item.description %}
+        <div class="entry" style="font-size: {{ styles.experience.bodySize }}px;">
+            <strong>{{ item.role }}</strong>
+            {{ item.company }} {{ item.duration }}
+            {{ item.description }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "internships" %}
+
+    <section class="section" style="font-family: {{ styles.internships.fontFamily }};
+                       text-align: {{ styles.internships.alignment }};
+                       font-weight: {{ 'bold' if styles.internships.bold else 'normal' }};
+                       font-style: {{ 'italic' if styles.internships.italic else 'normal' }};">
+
+        <h2
+            style="font-size: {{ styles.internships.headingSize }}px;
+                           border-bottom: {{ 'none' if styles.internships.separator == 'none' else '1px ' ~ styles.internships.separator ~ ' #cccccc' }};">
+            Internships
+        </h2>
+
+        {% for item in data.internships %}
+        {% if item.role or item.company or item.duration or item.description %}
+        <div class="entry" style="font-size: {{ styles.internships.bodySize }}px;">
+            <strong>{{ item.role }}</strong>
+            {{ item.company }} {{ item.duration }}
+            {{ item.description }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "certifications" %}
+    <section class="section" style="font-family: {{ styles.certifications.fontFamily }};
+               text-align: {{ styles.certifications.alignment }};">
+
+        <h2 style="font-size: {{ styles.certifications.headingSize }}px;">
+            Certifications
+        </h2>
+
+        {% for item in data.certifications %}
+        {% if item.name or item.issuer %}
+        <div class="entry" style="font-size: {{ styles.certifications.bodySize }}px;">
+            <strong>{{ item.name }}</strong>
+            {{ item.issuer }} {{ item.date }}
+            {% if item.link %}
+            {{ item.link }}
+            {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "achievements" %}
+    <section class="section" style="font-family: {{ styles.achievements.fontFamily }};
+               text-align: {{ styles.achievements.alignment }};">
+
+        <h2 style="font-size: {{ styles.achievements.headingSize }}px;">
+            Achievements & Awards
+        </h2>
+
+        {% for item in data.achievements %}
+        {% if item.title or item.description %}
+        <div class="entry" style="font-size: {{ styles.achievements.bodySize }}px;">
+            <strong>{{ item.title }}</strong>
+            {{ item.date }}
+            {{ item.description }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% elif section == "languages" %}
+    <section class="section" style="font-family: {{ styles.languages.fontFamily }};
+               text-align: {{ styles.languages.alignment }};">
+
+        <h2 style="font-size: {{ styles.languages.headingSize }}px;">
+            Languages
+        </h2>
+
+        {% for item in data.languages %}
+        {% if item.language %}
+        <div class="entry" style="font-size: {{ styles.languages.bodySize }}px;">
+            <strong>{{ item.language }}</strong>
+            {{ item.proficiency }}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </section>
+
+    {% endif %}
+
+    {% endfor %}
+
+</body>
+
+</html>

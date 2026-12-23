@@ -1,0 +1,550 @@
+
+/* =================================
+   1. GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #222;
+}
+
+/* =================================
+   2. HEADER
+================================= */
+
+.editor-header {
+    background: #ffffff;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #3157d5;
+    text-decoration: none;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #3157d5;
+    font-weight: bold;
+}
+
+/* =================================
+   3. MAIN EDITOR LAYOUT
+================================= */
+
+.editor-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 35px 5%;
+    align-items: start;
+}
+
+.form-section h1 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* =================================
+   4. FORM CARDS
+================================= */
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+.form-card h2 {
+    margin-bottom: 22px;
+    color: #3157d5;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: #3157d5;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+/* =================================
+   5. DYNAMIC ENTRY CARDS
+================================= */
+
+.entry-card {
+    background: #f7f8fc;
+    border: 1px solid #e1e5ef;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.entry-card label {
+    margin-top: 12px;
+}
+
+.entry-card label:first-child {
+    margin-top: 0;
+}
+
+.entry-card input,
+.entry-card textarea {
+    margin-bottom: 5px;
+}
+
+/* =================================
+   6. ADD AND REMOVE BUTTONS
+================================= */
+
+.add-button {
+    background: #3157d5;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background: #2445b5;
+}
+
+.remove-button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.remove-button:hover {
+    background: #c0392b;
+}
+
+/* =================================
+   7. LIVE PREVIEW
+================================= */
+
+.preview-section {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.live-status {
+    color: #16834a;
+    background: #e3f7eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.resume-paper {
+    background: white;
+    min-height: 650px;
+    padding: 40px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resume-top {
+    text-align: center;
+    border-bottom: 2px solid #3157d5;
+    padding-bottom: 22px;
+}
+
+.resume-top h1 {
+    font-size: 30px;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.resume-top h3 {
+    margin-top: 8px;
+    color: #3157d5;
+    font-weight: normal;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+    color: #555;
+    font-size: 13px;
+}
+
+/* =================================
+   8. RESUME CONTENT
+================================= */
+
+.resume-content {
+    margin-top: 30px;
+}
+
+.resume-section {
+    margin-top: 25px;
+}
+
+.resume-section h2 {
+    color: #3157d5;
+    font-size: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.resume-content p {
+    line-height: 1.7;
+    color: #444;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.preview-entry {
+    margin-bottom: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.preview-entry strong {
+    color: #222;
+}
+
+.preview-entry p {
+    margin-top: 3px;
+    white-space: pre-wrap;
+}
+
+.preview-list {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+/* =================================
+   9. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+    .editor-container {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-section {
+        position: static;
+    }
+}
+
+@media (max-width: 500px) {
+    .editor-container {
+        padding: 22px 4%;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .resume-paper {
+        padding: 22px;
+    }
+
+    .resume-top h1 {
+        font-size: 24px;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+/* =================================
+   CONSISTENT RESUME TYPOGRAPHY
+================================= */
+
+.resume-paper {
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.resume-section {
+    min-width: 0;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.resume-section h2 {
+    font-size: 17px;
+    font-weight: 700;
+    font-style: normal;
+    text-align: left;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+
+.resume-section p,
+.resume-section li,
+.resume-section .preview-entry,
+.resume-section .preview-list {
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+/* PDF DOWNLOAD BUTTON */
+
+.download-button {
+    width: 100%;
+    background: #16834a;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 15px 0 20px;
+}
+
+.download-button:hover {
+    background: #116b3b;
+}
+
+.download-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#downloadMessage {
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* SECTION REORDERING */
+
+.reorder-panel {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.reorder-panel h3 {
+    color: #3157d5;
+    margin-bottom: 8px;
+}
+
+.reorder-panel p {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.reorder-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.reorder-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.reorder-buttons button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #3157d5;
+    color: white;
+    cursor: pointer;
+}
+
+.reorder-buttons button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.resume-section {
+    break-inside: auto;
+}
+
+.resume-section h2 {
+    break-after: avoid;
+}
+
+@media (max-width: 500px) {
+    .reorder-row {
+        flex-wrap: wrap;
+    }
+}
+
+.section-hidden {
+    display: none !important;
+}
+
+/* =================================
+   STAGE 9: TEMPLATE PICKER + PREVIEW DESIGNS
+================================= */
+.template-picker {
+    background: #ffffff;
+    padding: 17px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+.template-picker label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #26334a;
+}
+.template-picker select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd2e0;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+}
+.template-picker p {
+    margin-top: 8px;
+    color: #687386;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Modern */
+.resume-paper.template-modern .resume-top {
+    background: #17365d;
+    color: #fff;
+    border-bottom: 5px solid #4f8edc;
+    padding: 22px 16px;
+}
+.resume-paper.template-modern .resume-top h1,
+.resume-paper.template-modern .resume-top h3,
+.resume-paper.template-modern .resume-top .contact-info {
+    color: #fff;
+}
+.resume-paper.template-modern .resume-section h2 {
+    color: #17365d;
+    border-bottom: 2px solid #4f8edc;
+}
+
+/* Creative */
+.resume-paper.template-creative .resume-top {
+    text-align: left;
+    border-bottom: 0;
+    border-left: 7px solid #7b4ab5;
+    background: #f5f0fa;
+    padding: 18px;
+}
+.resume-paper.template-creative .resume-top h1,
+.resume-paper.template-creative .resume-top h3,
+.resume-paper.template-creative .resume-section h2 {
+    color: #59317f;
+}
+.resume-paper.template-creative .contact-info {
+    justify-content: flex-start;
+}
+.resume-paper.template-creative .resume-section h2 {
+    border-bottom: 1px solid #cbb7df;
+    border-left: 4px solid #7b4ab5;
+    padding-left: 9px;
+}
+
+/* Minimal ATS */
+.resume-paper.template-ats {
+    color: #111;
+    font-family: Arial, sans-serif;
+    box-shadow: none;
+    border: 1px solid #ddd;
+}
+.resume-paper.template-ats .resume-top {
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+.resume-paper.template-ats .resume-top h1,
+.resume-paper.template-ats .resume-top h3,
+.resume-paper.template-ats .resume-section h2 {
+    color: #111;
+}
+.resume-paper.template-ats .resume-section h2 {
+    text-transform: uppercase;
+    letter-spacing: .35px;
+    border-bottom: 1px solid #777;
+}
+.resume-paper.template-ats .contact-info {
+    justify-content: flex-start;
+}
+
+
+/* Global resume font: every element inside the preview inherits the user's choice.
+   This overrides template-specific Arial declarations without changing layout styles. */
+.resume-paper * {
+    font-family: inherit !important;
+}
+
+
+/* Global resume font: every preview element inherits the selected font. */
+.resume-paper * {
+    font-family: inherit !important;
+}

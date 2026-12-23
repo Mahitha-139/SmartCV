@@ -1,0 +1,24 @@
+SmartCV - Internship Section Update
+
+Added a separate Internships section to the editor and resume output.
+Fields: Internship Role, Company / Organization, Duration, and Responsibilities / What You Learned.
+
+The section supports multiple entries, live preview, remove buttons, section visibility,
+section reordering, and PDF output for all four templates. The selected global resume
+font is inherited by the internship content like the other sections.
+
+Before public launch, test locally:
+1. Add two internship entries and edit/remove one.
+2. Confirm both appear in live preview.
+3. Move Internships up/down and toggle its visibility.
+4. Download each of the four templates and confirm internship content appears in the PDF.
+5. Check the selected font applies to internship content too.
+
+Deployment checklist (general):
+- Keep app.py, templates/, static/, and requirements.txt in the project root.
+- Add a production WSGI entry point if the host requires one (for example, gunicorn).
+- Do not deploy with Flask debug mode enabled.
+- Configure the host's start command to use a production server and ensure Playwright's
+  Chromium browser dependencies are installed on the host.
+- Set environment variables/secrets in the host dashboard, not in source code.
+- Test the deployed URL, PDF generation, mobile layout, and all four templates.

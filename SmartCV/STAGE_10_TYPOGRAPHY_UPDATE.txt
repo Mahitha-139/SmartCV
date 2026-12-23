@@ -1,0 +1,9 @@
+SMARTCV - COMPACT EDITOR / CONSISTENT TYPOGRAPHY UPDATE
+
+Changes:
+- Removed repeated per-section font family, font size, alignment, separator, bold and italic controls.
+- Standardized all resume sections to Arial, 17px section headings and 13px body text.
+- Kept all four selectable templates, section fields, live preview, section ordering, visibility and PDF generation.
+- Removed the obsolete customization JavaScript and CSS.
+
+Please extract into a new folder and test all editor sections, all four templates, reorder/visibility, and PDF downloads before replacing your working copy.

@@ -1,0 +1,28 @@
+SMARTCV - STAGE 9: MULTIPLE RESUME TEMPLATES
+
+Added four selectable resume designs:
+- classic: existing traditional design (default)
+- modern: navy header and blue accents
+- creative: purple accent styling and left-aligned header
+- ats: simple black-and-white, left-aligned layout
+
+The editor template selector updates the live preview. The selected template is
+sent with the resume data and applied to the generated PDF.
+
+Files updated:
+- templates/editor.html
+- static/js/editor.js
+- static/css/editor.css
+- templates/resume_pdf.html
+- app.py
+
+IMPORTANT:
+1. Keep a backup of your currently working project.
+2. Extract this ZIP to a NEW folder first, rather than overwriting your only copy.
+3. Install dependencies from requirements.txt in your Python environment if needed.
+4. Run the Flask app and open /editor.
+5. Try all four templates and download a PDF for each.
+6. Check that section reordering, visibility, and customization still work.
+
+The virtual environment is intentionally not included. Keep using your existing
+local virtual environment; do not replace it with one from another computer.

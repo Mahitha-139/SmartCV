@@ -1,0 +1,14 @@
+SmartCV - Corrected Global Font Fix
+
+The previous CSS rule also targeted the .resume-paper parent, which prevented
+the selected inline font from taking effect. This correction targets only
+.descendant elements (.resume-paper *), allowing the parent to retain the
+font selected in the Resume Font dropdown while all child content inherits it.
+
+Please test:
+1. Select Times New Roman and check the name, title, contact details, headings,
+   and body text in the live preview.
+2. Download each of the four templates and check all text in the PDF.
+3. Repeat with Arial, Georgia, Calibri, and Verdana.
+
+All other project files and features are preserved from the previous update.
